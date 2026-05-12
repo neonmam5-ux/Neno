@@ -1,0 +1,97 @@
+<Window x:Class="WhatsAppDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="WhatsApp Desktop"
+        Height="720" Width="1100"
+        MinHeight="500" MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        StateChanged="Window_StateChanged"
+        Closing="Window_Closing"
+        Icon="Assets/icon.ico">
+
+    <Window.Resources>
+        <Style x:Key="TitleBarButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Width" Value="45"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#33FFFFFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="25"/>
+        </Grid.RowDefinitions>
+
+        <!-- Custom Title Bar -->
+        <Grid Grid.Row="0" Background="#075E54" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- App Title -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                <TextBlock Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" Foreground="White" 
+                           FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="WhatsApp Desktop" Foreground="White" FontSize="14" 
+                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Navigation Buttons -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="&#xE72B;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="BackButton_Click"
+                        ToolTip="Back"/>
+                <Button Content="&#xE72A;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="ForwardButton_Click"
+                        ToolTip="Forward"/>
+                <Button Content="&#xE72C;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="RefreshButton_Click"
+                        ToolTip="Refresh"/>
+                <Rectangle Width="1" Fill="#33FFFFFF" Margin="5,8"/>
+                <Button Content="&#xE921;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="MinimizeButton_Click"
+                        ToolTip="Minimize to Tray"/>
+                <Button Content="&#xE949;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="MaximizeButton_Click"
+                        ToolTip="Maximize"/>
+                <Button x:Name="CloseButton" Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets" 
+                        Style="{StaticResource TitleBarButton}" Click="CloseButton_Click"
+                        ToolTip="Close"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- WebView2 Control -->
+        <wv2:WebView2 x:Name="WhatsAppWebView" Grid.Row="1"
+                      Source="https://web.whatsapp.com"
+                      DefaultBackgroundColor="#111B21"/>
+
+        <!-- Status Bar -->
+        <Grid Grid.Row="2" Background="#075E54">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="StatusText" Grid.Column="0" Text="Ready" 
+                       Foreground="#CCFFFFFF" FontSize="11" 
+                       VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock x:Name="ConnectionStatus" Grid.Column="1" Text="Connected" 
+                       Foreground="#25D366" FontSize="11" 
+                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+        </Grid>
+    </Grid>
+</Window>
